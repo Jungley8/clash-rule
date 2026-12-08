@@ -9,7 +9,7 @@ subconverter-ng 用的外部配置与自定义规则集。
 | `config.init` | 外部配置：规则集顺序、代理分组、节点过滤 |
 | `DIRECT.list` | 自己的域名 / IP / 进程，强制直连 |
 | `PROXY.list` | 需要走代理的自定义域名 |
-| `UK.list` | 英国专区（含 `DOMAIN-SUFFIX,uk` 与 `GEOIP,GB`） |
+| `UK.list` | 英国专区域名（含 `DOMAIN-SUFFIX,uk`；`GEOIP,GB` 放在 `config.init` 兜底段） |
 | `ai.list` / `claude.list` / `google.list` / `openai.list` | AI 服务分流 |
 | `opencode.list` | opencode.ai 与模型目录，默认走 `🅰️ opencode` 分组（可切 DIRECT） |
 | `tailscale.list` | Tailscale 网段 |
@@ -26,9 +26,9 @@ subconverter-ng 用的外部配置与自定义规则集。
 3. 局域网 / Tailscale 的 IP 规则
 4. AI 服务：具体服务（Claude / OpenAI / Google / opencode）在前，`ai.list` 的 `DOMAIN-SUFFIX,ai` 最后
 5. 地区专区
-6. 常用服务（谷歌 / 微软 / 苹果 / 电报 / 音乐）
+6. 常用服务（谷歌 FCM / 微软 / 苹果 / 电报）
 7. 流媒体
-8. 兜底（GFWList → 国内 IP/域名 → `GEOIP,CN` → `FINAL`）
+8. 兜底（`ProxyLite.list` → `ChinaDomain.list` → `GEOIP,GB` → `GEOIP,CN` → `FINAL`）
 
 新增规则时保持这个顺序：越具体越靠前，通用兜底放最后。分组名同时是规则目标，改名要同步 `custom_proxy_group`。
 
