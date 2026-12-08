@@ -123,7 +123,7 @@ custom_proxy_group=🐟 漏网之鱼`select`[]🚀 节点选择`[]♻️ 自动�
 enable_rule_generator=true
 overwrite_original_rules=true
 ; 过滤机场官网、返利等非节点条目。
-exclude_remarks=(官网|产品|海外|返利|公益|过期|无效|注册|回国|免费|体验|广告位|○|com|link|20x|20倍|5x|3x|3倍|5倍|剩余流量|流量已耗尽|建议每天更新|购买后更新|套餐|到期)
+exclude_remarks=(官网|产品|海外|返利|公益|过期|无效|注册|回国|免费|体验|广告位|○|com|link|20x|20倍|5x|3x|3倍|5倍)
 
 ; 自定义基础模板（可选）。不设置时 subconverter-ng 使用内置默认：
 ; mixed-port 7890、fake-ip、223.5.5.5/119.29.29.29 DNS。
