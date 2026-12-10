@@ -9,8 +9,9 @@
 
 ; ==================== 1. 本仓自定义规则 ====================
 ; 放在最前，避免自己的域名被后面的宽泛规则抢走。
-ruleset=🎯 全球直连,https://github.com/Jungley8/clash-rule/raw/main/DIRECT.list
+; PROXY.list 在前：它的例外要压过 DIRECT.list 里的宽泛直连（如 cloudflare.com）。
 ruleset=🚀 节点选择,https://github.com/Jungley8/clash-rule/raw/main/PROXY.list
+ruleset=🎯 全球直连,https://github.com/Jungley8/clash-rule/raw/main/DIRECT.list
 
 ; ==================== 2. 广告 / 隐私拦截 ====================
 ; 小米手机统计、广告、商店推荐与定位上报域名。
